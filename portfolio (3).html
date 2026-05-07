@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rodrigo Espinosa — Portfolio 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+
+<style>
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --surface-2: #181818;
+  --surface-3: #1f1f1f;
+  --accent: #e02020;
+  --accent-2: #b01515;
+  --accent-dim: rgba(224, 32, 32, 0.12);
+  --text: #f0ede8;
+  --muted: #888880;
+  --dim: #444440;
+  --white: #fff;
+  --radius: 12px;
+  --border: 1px solid rgba(255,255,255,.07);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 1000; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent-2); border-radius: 2px; }
+
+h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+/* ───── NAV ───── */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 200;
+  padding: 20px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(8,8,8,.88); backdrop-filter: blur(24px);
+  border-bottom: var(--border);
+}
+.logo { font-family:'Syne',sans-serif; font-size:1.35rem; font-weight:800; letter-spacing:-.02em; }
+.logo span { color: var(--accent); }
+nav ul { display:flex; gap:36px; list-style:none; }
+nav a { color:var(--muted); text-decoration:none; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; transition:color .25s; }
+nav a:hover { color: var(--accent); }
+
+/* ───── SECTIONS ───── */
+section { padding: 108px 64px; }
+
+.section-eyebrow {
+  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  color:var(--accent); font-size:.68rem; font-weight:500;
+  text-transform:uppercase; letter-spacing:.28em;
+}
+.section-eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); flex-shrink:0; }
+
+.section-title {
+  font-family:'Syne',sans-serif;
+  font-size: clamp(2rem,4vw,3.6rem);
+  font-weight:800; letter-spacing:-.04em; line-height:1.05; margin-bottom:52px;
+}
+.accent { color: var(--accent); }
+
+/* ───── HERO ───── */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  position:relative; padding:140px 64px 80px; overflow:hidden;
+}
+.hero-bg-text {
+  position:absolute; top:50%; right:-2%; transform:translateY(-55%);
+  font-family:'Syne',sans-serif; font-size:clamp(160px,22vw,340px); font-weight:800;
+  color:transparent; -webkit-text-stroke:1px rgba(224,32,32,.08);
+  letter-spacing:-.06em; pointer-events:none; user-select:none; white-space:nowrap; line-height:1;
+}
+.hero::before {
+  content:''; position:absolute; top:10%; left:-10%; width:600px; height:600px;
+  background:radial-gradient(ellipse, rgba(224,32,32,.1) 0%, transparent 70%); pointer-events:none;
+}
+.hero-eyebrow {
+  display:flex; align-items:center; gap:12px; margin-bottom:28px;
+  color:var(--accent); font-size:.72rem; letter-spacing:.25em; text-transform:uppercase;
+  opacity:0; animation:fadeUp .7s .1s forwards;
+}
+.hero-eyebrow::before { content:''; width:40px; height:1px; background:var(--accent); }
+.hero h1 {
+  font-size:clamp(3.5rem,9.5vw,8.5rem); line-height:.92; letter-spacing:-.05em; margin-bottom:36px;
+  opacity:0; animation:fadeUp .7s .2s forwards;
+}
+.outline { color:transparent; -webkit-text-stroke:2px rgba(240,237,232,.6); }
+.hero-desc {
+  max-width:500px; margin-bottom:44px; color:var(--muted);
+  font-size:1.05rem; font-weight:300; line-height:1.7;
+  opacity:0; animation:fadeUp .7s .3s forwards;
+}
+.hero-cta { display:flex; gap:14px; flex-wrap:wrap; opacity:0; animation:fadeUp .7s .4s forwards; }
+
+.btn {
+  padding:13px 28px; border-radius:6px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:.88rem; font-weight:500;
+  text-decoration:none; transition:all .25s; display:inline-flex; align-items:center; gap:6px;
+}
+.btn-primary { background:var(--accent); color:var(--white); border:1px solid var(--accent); }
+.btn-primary:hover { background:var(--accent-2); transform:translateY(-2px); box-shadow:0 8px 32px rgba(224,32,32,.3); }
+.btn-ghost { background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12); }
+.btn-ghost:hover { color:var(--accent); border-color:var(--accent); transform:translateY(-2px); }
+
+/* ───── ABOUT ───── */
+#about { background: var(--bg); }
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+.about-text p { margin-bottom:22px; color:var(--muted); font-size:1rem; line-height:1.75; }
+.skills-block { margin-top:36px; }
+.skills-block + .skills-block { margin-top:24px; }
+.skills-label { font-size:.65rem; font-weight:500; text-transform:uppercase; letter-spacing:.2em; color:var(--accent); margin-bottom:10px; }
+.skills-row { display:flex; flex-wrap:wrap; gap:8px; }
+.skill { padding:7px 16px; border-radius:4px; background:var(--surface); border:var(--border); color:var(--muted); font-size:.78rem; transition:all .2s; }
+.skill:hover { border-color:rgba(224,32,32,.4); color:var(--text); }
+.skill-lang { padding:7px 14px; border-radius:4px; background:var(--surface); border:var(--border); color:var(--muted); font-size:.78rem; transition:all .2s; display:inline-flex; align-items:center; gap:6px; }
+.skill-lang:hover { border-color:rgba(224,32,32,.4); color:var(--text); }
+
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.stat {
+  padding:32px 28px; background:var(--surface); border:var(--border); border-radius:var(--radius);
+  transition:all .3s; position:relative; overflow:hidden;
+}
+.stat::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .4s;
+}
+.stat:hover::before { transform:scaleX(1); }
+.stat:hover { border-color:rgba(224,32,32,.2); }
+.stat-number { display:block; color:var(--accent); font-family:'Syne',sans-serif; font-size:2.8rem; font-weight:800; line-height:1; margin-bottom:6px; }
+.stat-label { color:var(--dim); font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; }
+
+/* ───── WORK ───── */
+#work { background: var(--surface); }
+.filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:44px; }
+.filter-btn {
+  padding:9px 22px; border-radius:4px; border:var(--border); background:transparent;
+  color:var(--muted); cursor:pointer; font-family:'DM Sans',sans-serif;
+  font-size:.8rem; letter-spacing:.05em; transition:all .22s;
+}
+.filter-btn.active, .filter-btn:hover { background:var(--accent); color:white; border-color:var(--accent); }
+
+.projects { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+
+.project {
+  background:var(--bg); border:var(--border); border-radius:var(--radius);
+  overflow:hidden; cursor:pointer; transition:all .3s; display:flex; flex-direction:column;
+}
+.project:hover { border-color:rgba(224,32,32,.35); transform:translateY(-5px); box-shadow:0 20px 60px rgba(0,0,0,.5); }
+
+.project-thumb {
+  aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+  background:var(--surface-3); position:relative; overflow:hidden;
+}
+.project-thumb-icon {
+  position:relative; z-index:1; width:64px; height:64px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(224,32,32,.12); border:1px solid rgba(224,32,32,.25);
+  font-size:1.8rem; transition:transform .3s;
+}
+.project:hover .project-thumb-icon { transform:scale(1.1) rotate(-4deg); }
+.project-thumb-bg {
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 60% 40%, rgba(224,32,32,.08) 0%, transparent 65%);
+}
+.project-info { padding:22px 22px 14px; flex:1; }
+.project-type { margin-bottom:6px; color:var(--accent); font-size:.65rem; font-weight:600; text-transform:uppercase; letter-spacing:.2em; }
+.project-name { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:8px; letter-spacing:-.02em; }
+.project-desc { color:var(--muted); font-size:.88rem; line-height:1.6; }
+.project-tags { display:flex; flex-wrap:wrap; gap:7px; padding:14px 22px 22px; }
+.tag { padding:4px 11px; border-radius:3px; background:var(--surface-2); color:var(--dim); font-size:.68rem; border:var(--border); }
+
+/* UX/UI label + grid */
+.uxui-section { margin-top:48px; }
+.uxui-section-label { display:flex; align-items:center; gap:12px; margin-bottom:24px; font-size:.68rem; font-weight:600; text-transform:uppercase; letter-spacing:.22em; color:var(--muted); }
+.uxui-section-label::before { content:''; width:20px; height:1px; background:var(--muted); }
+.uxui-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+
+/* Figma card */
+.figma-card {
+  background:var(--bg); border:var(--border); border-radius:var(--radius); overflow:hidden;
+  cursor:pointer; transition:all .3s; text-decoration:none; display:flex; flex-direction:column; color:inherit;
+}
+.figma-card:hover { border-color:rgba(224,32,32,.4); transform:translateY(-5px); box-shadow:0 20px 60px rgba(0,0,0,.5); }
+
+.figma-preview { aspect-ratio:4/3; position:relative; overflow:hidden; background:var(--surface-3); }
+.figma-preview-bar {
+  position:absolute; top:0; left:0; right:0; height:32px;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(8px);
+  display:flex; align-items:center; gap:6px; padding:0 12px;
+  z-index:2; border-bottom:1px solid rgba(255,255,255,.06);
+}
+.dot { width:8px; height:8px; border-radius:50%; }
+.dot-r { background:#e74c3c; } .dot-y { background:#f1c40f; } .dot-g { background:#2ecc71; }
+.figma-preview-bar > span:last-child { margin-left:auto; font-size:.6rem; color:var(--dim); letter-spacing:.08em; }
+.figma-preview-content { position:absolute; inset:32px 0 0 0; display:flex; align-items:center; justify-content:center; padding:24px; }
+
+/* Sugar Break */
+.fp-sugar { background:linear-gradient(135deg,#1a0a0a 0%,#2d0808 60%,#1a0a0a 100%); }
+.fp-sugar .figma-preview-content { flex-direction:column; gap:10px; align-items:flex-start; padding:20px; }
+.fp-sugar-blob { position:absolute; top:20%; right:5%; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle,rgba(224,32,32,.35) 0%,transparent 70%); }
+.fp-sugar-title { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; color:#f0ede8; letter-spacing:-.04em; line-height:1.1; position:relative; z-index:1; }
+.fp-sugar-sub { font-size:.65rem; color:var(--accent); text-transform:uppercase; letter-spacing:.15em; position:relative; z-index:1; }
+.fp-sugar-bar { width:70px; height:3px; background:var(--accent); border-radius:2px; position:relative; z-index:1; }
+.fp-sugar-pills { display:flex; gap:6px; position:relative; z-index:1; }
+.fp-sugar-pill { padding:3px 10px; border-radius:20px; border:1px solid rgba(224,32,32,.4); font-size:.58rem; color:var(--muted); }
+
+/* Coffee */
+.fp-coffee { background:linear-gradient(135deg,#0d0a08 0%,#1c1208 60%,#0d0a08 100%); }
+.fp-coffee .figma-preview-content { flex-direction:column; gap:0; padding:18px; }
+.fp-coffee-circle { width:90px; height:90px; border-radius:50%; border:2px solid rgba(180,100,20,.5); background:radial-gradient(circle,rgba(140,70,10,.3) 0%,transparent 70%); display:flex; align-items:center; justify-content:center; font-size:2.2rem; flex-shrink:0; }
+.fp-coffee-text { text-align:center; margin-top:10px; }
+.fp-coffee-name { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:#d4a96a; letter-spacing:.02em; }
+.fp-coffee-tagline { font-size:.6rem; color:rgba(180,140,80,.6); text-transform:uppercase; letter-spacing:.1em; margin-top:4px; }
+.fp-coffee-nav { display:flex; gap:12px; margin-top:12px; }
+.fp-coffee-nav span { font-size:.58rem; color:rgba(180,140,80,.5); text-transform:uppercase; letter-spacing:.1em; }
+
+/* Historias */
+.fp-historias { background:linear-gradient(135deg,#080810 0%,#0e0e1e 60%,#080810 100%); }
+.fp-historias .figma-preview-content { flex-direction:column; align-items:flex-start; gap:8px; padding:18px 20px; }
+.fp-historia-item { display:flex; align-items:center; gap:10px; width:100%; padding:6px 10px; border-radius:5px; background:rgba(224,32,32,.06); border:1px solid rgba(224,32,32,.1); }
+.fp-historia-dot { width:6px; height:6px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+.fp-historia-text { font-size:.6rem; color:rgba(200,200,220,.7); line-height:1.4; }
+.fp-historia-badge { margin-left:auto; font-size:.5rem; color:var(--accent); border:1px solid rgba(224,32,32,.3); padding:2px 6px; border-radius:20px; flex-shrink:0; }
+.fp-historias-title { font-family:'Syne',sans-serif; font-size:.85rem; font-weight:700; color:rgba(200,200,220,.9); margin-bottom:4px; letter-spacing:-.01em; }
+
+.figma-card-body { padding:18px 20px 14px; flex:1; }
+.figma-card-type { font-size:.62rem; font-weight:600; text-transform:uppercase; letter-spacing:.2em; color:var(--accent); margin-bottom:5px; }
+.figma-card-name { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; letter-spacing:-.02em; margin-bottom:6px; }
+.figma-card-desc { font-size:.83rem; color:var(--muted); line-height:1.55; }
+.figma-card-footer { padding:12px 20px 18px; display:flex; align-items:center; justify-content:space-between; }
+.figma-link-pill {
+  display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:4px;
+  background:var(--accent-dim); border:1px solid rgba(224,32,32,.25); color:var(--accent);
+  font-size:.72rem; font-weight:500; text-decoration:none; transition:all .22s;
+}
+.figma-link-pill svg { width:12px; height:12px; flex-shrink:0; }
+.figma-link-pill:hover { background:var(--accent); color:white; border-color:var(--accent); }
+.figma-school-badge { font-size:.62rem; color:var(--dim); font-style:italic; }
+
+/* ───── VIDEO SECTION ───── */
+#video { background: var(--bg); }
+
+.video-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.video-wrapper {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: var(--border);
+  box-shadow: 0 32px 80px rgba(0,0,0,.6);
+  position: relative;
+}
+
+.video-wrapper::after {
+  content: '';
+  position: absolute; inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(224,32,32,.12);
+  border-radius: var(--radius);
+  pointer-events: none; z-index: 2;
+}
+
+.video-bar {
+  background: rgba(14,14,14,.9);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: var(--border);
+}
+
+.video-bar-url {
+  margin-left: 10px; font-size: .63rem; color: var(--dim); letter-spacing: .05em;
+}
+
+.video-ratio {
+  position: relative; width: 100%; padding-bottom: 56.25%; background: #000;
+}
+
+.video-ratio iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: none;
+}
+
+.video-caption {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: .88rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ───── CONTACT ───── */
+#contact {
+  background: var(--bg); text-align: center; position: relative; overflow: hidden;
+}
+#contact::before {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(224,32,32,.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.contact-title { font-family:'Syne',sans-serif; font-size:clamp(2.5rem,6vw,5.5rem); font-weight:800; letter-spacing:-.05em; line-height:1; margin-bottom:22px; }
+.contact-sub { max-width:440px; margin:0 auto 44px; color:var(--muted); font-size:1rem; line-height:1.7; }
+
+.contact-links { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+.contact-link {
+  padding:20px 32px; border-radius:8px; border:var(--border); background:var(--surface);
+  color:var(--text); text-decoration:none; transition:all .25s;
+  display:flex; flex-direction:column; align-items:center; gap:5px; min-width:240px;
+}
+.contact-link-label {
+  font-size:.6rem; text-transform:uppercase; letter-spacing:.2em; color:var(--dim);
+}
+.contact-link-value { font-size:.95rem; font-weight:500; }
+.contact-link:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-3px); box-shadow:0 8px 28px rgba(224,32,32,.15); }
+
+/* ───── FOOTER ───── */
+footer { padding:28px 64px; border-top:var(--border); display:flex; justify-content:space-between; align-items:center; color:var(--dim); font-size:.78rem; }
+
+/* ───── MODAL ───── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,.78); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--surface); border: var(--border); border-radius: 18px;
+  max-width: 520px; width: 100%; padding: 0; overflow: hidden;
+  transform: translateY(20px) scale(.97); transition: transform .3s;
+  box-shadow: 0 40px 100px rgba(0,0,0,.8), 0 0 0 1px rgba(224,32,32,.1);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal-header {
+  background: var(--surface-3); padding: 16px 20px;
+  display: flex; align-items: center; gap: 8px; border-bottom: var(--border);
+}
+.modal-dots { display: flex; gap: 6px; }
+.modal-title-url { font-size: .62rem; color: var(--dim); margin-left: 6px; letter-spacing: .04em; }
+
+.modal-body { padding: 28px 28px 18px; }
+.modal-project-type { font-size:.63rem; font-weight:600; text-transform:uppercase; letter-spacing:.2em; color:var(--accent); margin-bottom:6px; }
+.modal-project-name { font-family:'Syne',sans-serif; font-size:1.65rem; font-weight:800; letter-spacing:-.03em; margin-bottom:14px; }
+.modal-project-desc { color:var(--muted); font-size:.95rem; line-height:1.72; margin-bottom:20px; }
+.modal-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:26px; }
+.modal-tag { padding:5px 13px; border-radius:4px; background:var(--surface-2); border:var(--border); color:var(--dim); font-size:.72rem; }
+.modal-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.modal-btn {
+  padding:11px 24px; border-radius:6px; font-family:'DM Sans',sans-serif;
+  font-size:.85rem; font-weight:500; cursor:pointer; text-decoration:none;
+  transition:all .22s; display:inline-flex; align-items:center; gap:6px; border:none;
+}
+.modal-btn-primary { background:var(--accent); color:white; }
+.modal-btn-primary:hover { background:var(--accent-2); transform:translateY(-1px); }
+.modal-btn-ghost { background:transparent; color:var(--muted); border:var(--border); }
+.modal-btn-ghost:hover { color:var(--text); border-color:rgba(255,255,255,.2); }
+.modal-footer-bar {
+  padding: 14px 28px 20px; display:flex; align-items:center; gap:10px;
+  border-top: var(--border); margin-top: 6px;
+}
+.modal-footer-text { font-size:.73rem; color:var(--dim); }
+
+/* ───── ANIMATIONS ───── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:960px){
+  section,.hero{padding-inline:32px;}
+  nav{padding:18px 32px;}
+  .grid-2{grid-template-columns:1fr;gap:44px;}
+  .stats{grid-template-columns:1fr 1fr;}
+  footer{padding-inline:32px;}
+}
+
+@media(max-width:700px){
+  section,.hero{padding-inline:20px;}
+  nav{padding:16px 20px;}
+  nav ul{display:none;}
+  .hero h1{font-size:3rem;}
+  .hero-bg-text{display:none;}
+  .section-title{font-size:2rem;}
+  .projects{grid-template-columns:1fr;}
+  .uxui-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;gap:8px;text-align:center;padding-inline:20px;}
+  .contact-links{flex-direction:column;align-items:center;}
+  .contact-link{width:100%;max-width:340px;text-align:center;}
+  .modal-body{padding:22px 20px 16px;}
+  .modal-footer-bar{padding:12px 20px 18px;}
+}
+
+@media(max-width:400px){
+  .hero h1{font-size:2.4rem;}
+  .stats{grid-template-columns:1fr;}
+  .contact-link{min-width:unset;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">RE<span>.</span></div>
+  <ul>
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#work">Trabajos</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">DISEÑO</div>
+  <div class="hero-eyebrow">Portfolio 2026</div>
+  <h1>Rodrigo<br><span class="outline">Espinosa</span></h1>
+  <p class="hero-desc">Diseñador autodidacta con 2 años de experiencia en diseño gráfico, branding y UX/UI. Creando identidades visuales limpias, modernas y funcionales.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-primary">Ver trabajos ↓</a>
+    <a href="#contact" class="btn btn-ghost">Contáctame</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">Sobre mí</div>
+  <h2 class="section-title">Diseño que <span class="accent">conecta</span></h2>
+
+  <div class="grid-2">
+    <div class="about-text">
+      <p>Mi nombre es Rodrigo Espinosa, diseñador autodidacta con experiencia en diseño gráfico, branding y UX/UI.</p>
+      <p>22 años · Ciudad de México · Film Making · Fotografía · IA</p>
+
+      <div class="skills-block">
+        <div class="skills-label">Diseño</div>
+        <div class="skills-row">
+          <span class="skill">Photoshop</span>
+          <span class="skill">Illustrator</span>
+          <span class="skill">Figma</span>
+          <span class="skill">InDesign</span>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <div class="skills-label">Edición</div>
+        <div class="skills-row">
+          <span class="skill">After Effects</span>
+          <span class="skill">Premiere</span>
+          <span class="skill">DaVinci</span>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <div class="skills-label">Desarrollo</div>
+        <div class="skills-row">
+          <span class="skill">HTML / CSS / JS</span>
+          <span class="skill">PHP</span>
+          <span class="skill">Shopify</span>
+          <span class="skill">Python</span>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <div class="skills-label">Idiomas</div>
+        <div class="skills-row">
+          <span class="skill-lang">🇺🇸 Inglés</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-number">2+</span><div class="stat-label">Años</div></div>
+      <div class="stat"><span class="stat-number">10+</span><div class="stat-label">Proyectos</div></div>
+      <div class="stat"><span class="stat-number">5+</span><div class="stat-label">Clientes</div></div>
+      <div class="stat"><span class="stat-number">∞</span><div class="stat-label">Curiosidad</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-eyebrow">Trabajos</div>
+  <h2 class="section-title">Proyectos <span class="accent">seleccionados</span></h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProjects('all',this)">Todos</button>
+    <button class="filter-btn" onclick="filterProjects('web',this)">Web</button>
+    <button class="filter-btn" onclick="filterProjects('uxui',this)">UX/UI</button>
+  </div>
+
+  <!-- Web -->
+  <div class="projects" id="web-projects">
+
+    <div class="project card" onclick="openModal('rodev')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg"></div>
+        <div class="project-thumb-icon">🌐</div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">Diseño & Desarrollo Web</div>
+        <h3 class="project-name">rodev.com.mx</h3>
+        <p class="project-desc">Sitio web y e-commerce para RO.</p>
+      </div>
+      <div class="project-tags">
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">PHP</span>
+        <span class="tag">Stripe</span>
+      </div>
+    </div>
+
+    <div class="project card" onclick="openModal('maruri')">
+      <div class="project-thumb">
+        <div class="project-thumb-bg"></div>
+        <div class="project-thumb-icon">🏭</div>
+      </div>
+      <div class="project-info">
+        <div class="project-type">Sitio Corporativo</div>
+        <h3 class="project-name">Maruri.mx</h3>
+        <p class="project-desc">Sitio web para empresa industrial.</p>
+      </div>
+      <div class="project-tags">
+        <span class="tag">HTML/CSS/JS</span>
+        <span class="tag">Hostinger</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- UX/UI -->
+  <div class="uxui-section" id="uxui-projects">
+    <div class="uxui-section-label">UX/UI — Figma</div>
+    <div class="uxui-grid">
+
+      <!-- Sugar Break -->
+      <a class="figma-card" href="https://www.figma.com/design/EZDG9dMeRxhSbNPEyDROcZ/Sugar-Break-WebPage?node-id=0-1&t=dKzVmv0s0rWj5FUO-1" target="_blank" rel="noopener">
+        <div class="figma-preview fp-sugar">
+          <div class="figma-preview-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <span>figma.com</span>
+          </div>
+          <div class="figma-preview-content">
+            <div class="fp-sugar-blob"></div>
+            <div class="fp-sugar-sub">WebPage</div>
+            <div class="fp-sugar-title">Sugar<br>Break</div>
+            <div class="fp-sugar-bar"></div>
+            <div class="fp-sugar-pills">
+              <span class="fp-sugar-pill">Shop</span>
+              <span class="fp-sugar-pill">About</span>
+              <span class="fp-sugar-pill">Contact</span>
+            </div>
+          </div>
+        </div>
+        <div class="figma-card-body">
+          <div class="figma-card-type">UX/UI · Diseño Web</div>
+          <div class="figma-card-name">Sugar Break</div>
+          <div class="figma-card-desc">Diseño de sitio web para marca de confitería con identidad visual fuerte.</div>
+        </div>
+        <div class="figma-card-footer">
+          <span class="figma-link-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+            Ver en Figma
+          </span>
+        </div>
+      </a>
+
+      <!-- Coffee Taster -->
+      <a class="figma-card" href="https://www.figma.com/design/ZBw6SKKIgY5OdFvDQf8RB8/Coffe-Taster-Collage---Website?node-id=0-1&t=0hiTjfqr9nSoeiS4-1" target="_blank" rel="noopener">
+        <div class="figma-preview fp-coffee">
+          <div class="figma-preview-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <span>figma.com</span>
+          </div>
+          <div class="figma-preview-content">
+            <div class="fp-coffee-circle">☕</div>
+            <div class="fp-coffee-text">
+              <div class="fp-coffee-name">Coffee Taster</div>
+              <div class="fp-coffee-tagline">Collage · Website</div>
+            </div>
+            <div class="fp-coffee-nav">
+              <span>Menu</span><span>Story</span><span>Visit</span>
+            </div>
+          </div>
+        </div>
+        <div class="figma-card-body">
+          <div class="figma-card-type">UX/UI · Diseño Web</div>
+          <div class="figma-card-name">Coffee Taster Collage</div>
+          <div class="figma-card-desc">Website con estética editorial y collage para cafetería artesanal.</div>
+        </div>
+        <div class="figma-card-footer">
+          <span class="figma-link-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+            Ver en Figma
+          </span>
+        </div>
+      </a>
+
+      <!-- Historias de Usuario -->
+      <a class="figma-card" href="https://www.figma.com/design/iuX2G0OJEp5yLvq192jxHA/Historias-de-usuario?node-id=0-1&t=wM9NEbrxdKUFb7cX-1" target="_blank" rel="noopener">
+        <div class="figma-preview fp-historias">
+          <div class="figma-preview-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <span>figma.com</span>
+          </div>
+          <div class="figma-preview-content">
+            <div class="fp-historias-title">Historias de Usuario</div>
+            <div class="fp-historia-item">
+              <div class="fp-historia-dot"></div>
+              <div class="fp-historia-text">Como usuario quiero poder registrarme fácilmente</div>
+              <div class="fp-historia-badge">US-01</div>
+            </div>
+            <div class="fp-historia-item">
+              <div class="fp-historia-dot"></div>
+              <div class="fp-historia-text">Como admin quiero gestionar el contenido</div>
+              <div class="fp-historia-badge">US-02</div>
+            </div>
+            <div class="fp-historia-item">
+              <div class="fp-historia-dot"></div>
+              <div class="fp-historia-text">Como cliente quiero ver el catálogo</div>
+              <div class="fp-historia-badge">US-03</div>
+            </div>
+          </div>
+        </div>
+        <div class="figma-card-body">
+          <div class="figma-card-type">UX/UI · Trabajo Escolar</div>
+          <div class="figma-card-name">Historias de Usuario</div>
+          <div class="figma-card-desc">Documentación de historias de usuario y flujos UX para proyecto académico.</div>
+        </div>
+        <div class="figma-card-footer">
+          <span class="figma-link-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+            Ver en Figma
+          </span>
+          <span class="figma-school-badge">Trabajo escolar</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="section-eyebrow">Video</div>
+  <h2 class="section-title">Producción <span class="accent">audiovisual</span></h2>
+
+  <div class="video-container">
+    <div class="video-wrapper">
+      <div class="video-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+        <span class="video-bar-url">vimeo.com / 1189889033</span>
+      </div>
+      <div class="video-ratio">
+        <iframe
+          src="https://player.vimeo.com/video/1189889033?autoplay=0&color=e02020&title=0&byline=0&portrait=0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          title="Proyecto de Video — Rodrigo Espinosa"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+    <p class="video-caption">Producción audiovisual · Edición y post-producción en DaVinci Resolve / Premiere Pro</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-title">Hablemos de tu <span class="accent">proyecto</span></h2>
+  <p class="contact-sub">Disponible para branding, UX/UI y desarrollo web. Siempre abierto a nuevos retos.</p>
+  <div class="contact-links">
+    <a href="mailto:contacto.remdesign@gmail.com" class="contact-link">
+      <span class="contact-link-label">✉ Email</span>
+      <span class="contact-link-value">contacto.remdesign@gmail.com</span>
+    </a>
+    <a href="tel:+528141062333" class="contact-link">
+      <span class="contact-link-label">📞 Teléfono</span>
+      <span class="contact-link-value">814 106 2333</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div>Rodrigo Espinosa © 2026</div>
+  <div>Diseñado y desarrollado por mí</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-dots">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+      </div>
+      <span class="modal-title-url" id="modal-url"></span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-project-type" id="modal-type"></div>
+      <div class="modal-project-name" id="modal-name"></div>
+      <div class="modal-project-desc" id="modal-desc"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-actions">
+        <a class="modal-btn modal-btn-primary" id="modal-visit" href="#" target="_blank" rel="noopener">Visitar sitio ↗</a>
+        <button class="modal-btn modal-btn-ghost" onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
+    <div class="modal-footer-bar">
+      <span class="modal-footer-text" id="modal-footer-text"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  rodev: {
+    type: 'Diseño & Desarrollo Web',
+    name: 'rodev.com.mx',
+    url: 'rodev.com.mx',
+    href: 'https://rodev.com.mx',
+    desc: 'Sitio web y e-commerce completo para RO. Incluye catálogo de productos, carrito de compras y pasarela de pago integrada con Stripe. Todo el diseño y desarrollo fue realizado de principio a fin.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Stripe', 'E-commerce'],
+    footer: 'Diseño y desarrollo propios · 2025'
+  },
+  maruri: {
+    type: 'Sitio Corporativo',
+    name: 'Maruri.mx',
+    url: 'maruri.mx',
+    href: 'https://maruri.mx',
+    desc: 'Sitio web corporativo para empresa del sector industrial. Diseño limpio y profesional orientado a la presentación de servicios, catálogo y contacto empresarial. Hospedado en Hostinger.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Hostinger', 'Diseño corporativo'],
+    footer: 'Proyecto de cliente · 2025'
+  }
+};
+
+function openModal(id) {
+  const p = projects[id];
+  document.getElementById('modal-url').textContent = p.url;
+  document.getElementById('modal-type').textContent = p.type;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-visit').href = p.href;
+  document.getElementById('modal-footer-text').textContent = p.footer;
+  document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Filter
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const webSection = document.getElementById('web-projects');
+  const uxSection  = document.getElementById('uxui-projects');
+  if (cat === 'all') {
+    webSection.style.display = '';
+    uxSection.style.display  = '';
+  } else if (cat === 'web') {
+    webSection.style.display = '';
+    uxSection.style.display  = 'none';
+  } else {
+    webSection.style.display = 'none';
+    uxSection.style.display  = '';
+  }
+}
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.project, .figma-card, .stat, .video-wrapper, .contact-link').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity .6s, transform .6s';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
